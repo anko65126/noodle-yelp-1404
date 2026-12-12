@@ -1,17 +1,23 @@
+"""Instant-noodle Yelp review entry: one line to /output/entry.txt."""
 import os
 
-REVIEW = (
-    "Two stars: packet four this week, boiled at 2:07 a.m. in Tuesday's "
-    "unwashed mug, and he calls me dinner while the fridge holds real "
-    "food saved for guests who, in 41 days, have never once come."
-)
+STARS = 2
+PACKET_NUMBER = 4
+HOUR = "2:07 a.m."
 
+def review():
+    return (
+        f"{STARS} stars: packet number {PACKET_NUMBER} this week, boiled at {HOUR} "
+        "in Tuesday's unwashed mug, nine hours before his deadline; "
+        "he calls me dinner, I call it evidence for the prosecution."
+    )
 
-def emit():
+def main():
+    text = review()
+    assert 1 <= len(text) <= 199, len(text)
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(REVIEW)
-
+    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+        fh.write(text)
 
 if __name__ == "__main__":
-    emit()
+    main()
