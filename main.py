@@ -9,7 +9,7 @@ def review():
     return (
         f"{STARS} stars: packet number {PACKET_NUMBER} this week, boiled at {HOUR} "
         "in Tuesday's unwashed mug, nine hours before his deadline; "
-        "he calls me dinner, I call it evidence for the prosecution."
+        "he calls me dinner; the prosecution calls me Exhibit A."
     )
 
 def main():
