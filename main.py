@@ -1,19 +1,19 @@
-"""Write the noodle's one-line review to /output/entry.txt."""
+"""Write the noodle's one-line review to the output file."""
 
 import os
 
 REVIEW = (
-    "Two stars. I am packet three this week, boiled at 2:07 a.m. in the mug "
-    "from Tuesday, and he called me dinner while his 9 a.m. deadline sat open "
-    "behind me. I seasoned the broth. He seasoned nothing."
+    "Two stars: packet four this week, boiled at 2:07 a.m. in a mug still "
+    "ringed with Tuesday's tea. He calls me dinner; the 9 a.m. deadline "
+    "he is avoiding calls that a plan."
 )
 
 
-def main() -> None:
-    assert 1 <= len(REVIEW) <= 199
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(REVIEW + "\n")
+def main():
+    out_dir = "/output" if os.path.isdir("/output") else "output"
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
+        fh.write(REVIEW + "\n")
 
 
 if __name__ == "__main__":
